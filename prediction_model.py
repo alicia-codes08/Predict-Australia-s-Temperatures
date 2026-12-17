@@ -3,6 +3,8 @@ import pandas as pd
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.metrics import mean_absolute_error 
 
+from operator import itemgetter
+
 training_path = Path("Weather Training Data.csv")
 training_data = pd.read_csv(training_path)
 
@@ -25,11 +27,23 @@ rainfall_clean_test = rainfall_test.loc[weather_features_test.index].dropna()
 weather_features_clean_test = weather_features_test.loc[rainfall_clean_test.index] 
 
 # defining model and fitting 
-weather_model = DecisionTreeRegressor(random_state=1)
-weather_model.fit(weather_features_clean, rainfall_clean) 
+def get_optimal_leaf_nodes(max_leaf_nodes):
+    """Training model based on max_leaf_nodes and finding out optimal amount."""
+    weather_model = DecisionTreeRegressor(max_leaf_nodes=max_leaf_nodes, random_state=1)
+    weather_model.fit(weather_features_clean, rainfall_clean) 
 
-# validate model
-prediction = weather_model.predict(weather_features_clean_test)
+    # validate model
+    prediction = weather_model.predict(weather_features_clean_test)
+    mae = mean_absolute_error(rainfall_clean_test, prediction)
+    return [mae, max_leaf_nodes]
 
-mae = mean_absolute_error(rainfall_clean_test, prediction)
-print(mae) 
+results = []
+for leaf_nodes in range(10, 100_000, 100):
+    result = get_optimal_leaf_nodes(leaf_nodes)
+    results.append(result) 
+
+
+results_sorted = sorted(results, key=itemgetter(0))
+print(results_sorted) 
+
+# optimal max_leaf_nodes => 210 with mae: 2.821008416720394

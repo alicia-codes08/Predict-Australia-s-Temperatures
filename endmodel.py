@@ -3,7 +3,6 @@ import pandas as pd
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.metrics import mean_absolute_error 
 
-from operator import itemgetter
 
 training_path = Path("Weather Training Data.csv")
 training_data = pd.read_csv(training_path)
@@ -30,7 +29,7 @@ weather_features_clean_test = weather_features_test.loc[rainfall_clean_test.inde
 endmodel = DecisionTreeRegressor(max_leaf_nodes=208, random_state=1)
 endmodel.fit(weather_features_clean, rainfall_clean)
 
-# predict and validate 
+# predict and validate endmodel 
 end_prediction = endmodel.predict(weather_features_clean_test)
 end_mae = mean_absolute_error(rainfall_clean_test, end_prediction)
 print(f"mae: {end_mae}") 

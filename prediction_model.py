@@ -38,7 +38,7 @@ def get_optimal_leaf_nodes(max_leaf_nodes):
     return [mae, max_leaf_nodes]
 
 results = []
-for leaf_nodes in range(10, 100_000, 100):
+for leaf_nodes in range(200, 320):
     result = get_optimal_leaf_nodes(leaf_nodes)
     results.append(result) 
 
@@ -46,4 +46,5 @@ for leaf_nodes in range(10, 100_000, 100):
 results_sorted = sorted(results, key=itemgetter(0))
 print(results_sorted) 
 
-# optimal max_leaf_nodes => 210 with mae: 2.821008416720394
+# range(10, 100_000, 10) => max_leaf_nodes: 210 with mae: 2.821008416720394
+# range(200, 320) => max_leaf_nodes: 208 with mae: 2.8185504449034773 
